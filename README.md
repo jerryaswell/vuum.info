@@ -4,9 +4,10 @@ The index page at `https://vuum.info`: one static page that links to the
 apps served at their own subdomains of `vuum.info`.
 
 GitHub Pages serves it straight from `main` (no build and no workflow), with
-`CNAME` naming the domain. Each app is its own Amplify app in its own
-repository, with a domain association for its label; this page only links to
-them.
+`CNAME` naming the domain. Each app is in its own repository: most are
+Amplify apps with a domain association for their label, and `gifget` is a
+GitHub Pages site with `gifget.vuum.info` as its custom domain. This page only
+links to them.
 
 ## Adding an app
 
@@ -25,6 +26,7 @@ The apex points at GitHub Pages:
 
 The verification record keeps anyone else's Pages site from claiming
 `vuum.info` or one of its subdomains. Each app's own CNAME records come from
-its repository's `terraform output dns_records`.
+its repository's `terraform output dns_records`; `gifget`'s is a CNAME to
+`jerryaswell.github.io`.
 
 There is deliberately no `*` record: every app has its own named records.
