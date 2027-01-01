@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Explore the parts and assembly of a modular play cube in 3D."
+    />
+    <link rel="icon" href="/crawlhouse/favicon.svg" type="image/svg+xml" />
+    <title>Crawlhouse · Interactive assembly model</title>
+    <script type="module" crossorigin src="/crawlhouse/assets/index-CVwRVO5C.js"></script>
+    <link rel="stylesheet" crossorigin href="/crawlhouse/assets/index-B1GVgcRM.css">
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <div class="brand">
+          <svg
+            viewBox="0 0 40 44"
+            fill="none"
+            stroke="#244d41"
+            stroke-linejoin="round"
+            stroke-width="2.6"
+            aria-hidden="true"
+          >
+            <path d="M20 2 37 11.8V31.7L20 42 3 31.7V11.8Z" />
+            <path d="M20 42V22L3 11.8 M20 22l17-10.2 M11.5 6.9l17.1 10.1" />
+            <path d="m8 22 7 4v7l-7-4z" fill="#cf5c31" stroke="#cf5c31" />
+          </svg>
+          <h1>Crawlhouse</h1>
+          <span>Assembly study</span>
+        </div>
+        <div class="group">
+          <div class="switch" id="units" aria-label="Units">
+            <button aria-pressed="true" data-u="in">in</button
+            ><button aria-pressed="false" data-u="mm">mm</button>
+          </div>
+          <button class="outline" id="parts" aria-label="Parts list and build notes">
+            <i data-icon="list"></i>Parts list
+          </button>
+        </div>
+      </header>
+      <main>
+        <section id="space" aria-label="Interactive 3D model">
+          <div id="stage">
+            <canvas
+              id="model"
+              tabindex="0"
+              aria-label="3D play cube. Drag or use arrow keys to rotate. Pinch, scroll, or use plus and minus to zoom. Select a piece to identify it."
+            ></canvas>
+            <div class="toolbar">
+              <div class="viewgroup" id="views" aria-label="Camera"></div>
+              <button
+                id="measure"
+                aria-label="Show dimensions"
+                aria-pressed="false"
+                title="Toggle model dimensions"
+              >
+                <i data-icon="ruler"></i>Dimensions
+              </button>
+            </div>
+            <div class="tools">
+              <button id="zin" aria-label="Zoom in" title="Zoom in"><i data-icon="plus"></i></button
+              ><button id="zout" aria-label="Zoom out" title="Zoom out">
+                <i data-icon="minus"></i>
+              </button>
+              <div class="sp"></div>
+              <button id="home" aria-label="Reset view" title="Reset view">
+                <i data-icon="home"></i>
+              </button>
+            </div>
+            <div id="hint">
+              <i data-icon="orbit"></i
+              ><span>Drag to orbit &nbsp;·&nbsp; Select a part to inspect</span>
+            </div>
+            <div id="tip" role="status" hidden>
+              <button id="clear" aria-label="Clear selection">×</button><strong></strong>
+              <p></p>
+            </div>
+          </div>
+          <div id="sliderbar">
+            <button id="move" class="primary"></button>
+            <div class="range">
+              <div class="row">
+                <span>Fitted</span><span id="amount"></span><span>Exploded</span>
+              </div>
+              <input
+                type="range"
+                id="open"
+                value="80"
+                min="0"
+                max="100"
+                aria-label="Explode the assembly"
+                step="1"
+              />
+            </div>
+          </div>
+        </section>
+        <aside>
+          <div class="row" id="boxSize">
+            <span class="sizeLabel">Outside size</span>
+            <div class="switch" id="size" aria-label="Outside cube size">
+              <button data-l="48">48″</button><button data-l="54">54″</button>
+            </div>
+          </div>
+          <nav id="tabs" aria-label="Construction steps"></nav>
+          <div id="notes" aria-live="polite">
+            <div id="stepNo" class="kicker"></div>
+            <h2 id="stepName"></h2>
+            <p id="desc"></p>
+          </div>
+          <div id="tags"></div>
+          <p id="op"></p>
+          <button id="detail" class="outline"></button>
+          <div id="stepper">
+            <button id="back" class="back"><i data-icon="prev"></i>Back</button
+            ><button class="primary" id="next"></button>
+          </div>
+        </aside>
+      </main>
+      <div id="foot">
+        <i data-icon="info"></i
+        ><span
+          >Ground-level fit study only. The frame has no verified load rating for play, climbing or
+          stacking.</span
+        ><button id="read">Build notes</button>
+      </div>
+    </div>
+    <div id="shade" hidden>
+      <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+        <div class="row">
+          <h2 id="sheetTitle">Parts &amp; build notes</h2>
+          <button id="close" class="outline" aria-label="Close"><i data-icon="close"></i></button>
+        </div>
+        <div id="contents"></div>
+      </div>
+    </div>
+  </body>
+</html>
