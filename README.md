@@ -1,18 +1,24 @@
 # vuum.info
 
-The index page at `https://vuum.info`: one static page that links to the
-apps served at their own subdomains of `vuum.info`.
+GitHub Pages serves the tool directory and [Crawlhouse](https://vuum.info/crawlhouse/) from `main`. The `CNAME` file sets the custom domain. The remaining tools run at their own subdomains.
 
-GitHub Pages serves it straight from `main` (no build and no workflow), with
-`CNAME` naming the domain. Each app is in its own repository: most are
-Amplify apps with a domain association for their label, and `gifget` is a
-GitHub Pages site with `gifget.vuum.info` as its custom domain. This page only
-links to them.
+## Updating Crawlhouse
+
+The viewer is a static Vite build. In the Crawlhouse source checkout, use Node 24 and run the following commands.
+
+```sh
+npm ci --ignore-scripts
+npm test
+npm run build -- --base=/crawlhouse/
+```
+
+Copy the contents of `dist/` into `crawlhouse/` here, removing obsolete hashed assets. Keep the viewer's content security policy in a meta element immediately after the charset declaration. Use the source project's `csp.txt` without the header-only `frame-ancestors` directive. GitHub Pages serves the committed files directly.
+
+Serve the repository root locally and open the Crawlhouse link from the index. Verify the model, assembly controls and parts list at phone and desktop widths. Publish the directory and any link change together.
 
 ## Adding an app
 
-Add an `<li>` to `index.html` once the app's address serves: its records are
-published and its domain association is `AVAILABLE`.
+Add an `<li>` to `index.html`. For a separate subdomain, confirm that the address serves over HTTPS before linking to it. For an Amplify app, verify that the domain association is `AVAILABLE`.
 
 ## DNS, at ClouDNS
 
@@ -25,7 +31,7 @@ The apex points at GitHub Pages:
 | TXT | `_github-pages-challenge-jerryaswell` | the value GitHub gives when the domain is verified in the account's Pages settings |
 
 The verification record keeps anyone else's Pages site from claiming
-`vuum.info` or one of its subdomains. Each app's own CNAME records come from
+`vuum.info` or one of its subdomains. The Amplify apps' CNAME records come from
 its repository's `terraform output dns_records`; `gifget`'s is a CNAME to
 `jerryaswell.github.io`.
 
